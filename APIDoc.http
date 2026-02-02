@@ -1,0 +1,81 @@
+# api call for register user
+###
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username":"admin",
+    "email":"user2@gmail.com",
+    "password":"user@123"
+}
+
+
+# api call for create products
+###
+POST http://127.0.0.1:8000/electronicproduct/
+Content-Type: application/json
+Authorization: Basic user5:user@123
+
+{
+    "model_name": "EOS R6 Mark II",
+    "brand": "Canon",
+    "category": "CAMERA",
+    "stock_quantity": 5,
+    "price": 2499.00,
+    "warranty_period": 24,
+    "release_date": "2022-11-20",
+    "power_consumption": "15W",
+    "dimensions": "138.4 x 98.4 x 88.4",
+    "weight": 0.67,
+    "specifications": {
+      "Sensor": "Full-frame CMOS",
+      "Megapixels": "24.2",
+      "Mount": "RF"
+    }
+}
+
+
+# api call for list products
+###
+GET http://127.0.0.1:8000/electronicproduct/
+Accept: application/json
+Authorization: Basic user5:user@123
+
+
+# api call for fetch specific task
+###
+GET http://127.0.0.1:8000/electronicproduct/5/
+Accept: application/json
+Authorization: Basic user5:user@123
+
+
+# api call for update product
+###
+PUT http://127.0.0.1:8000/electronicproduct/5/
+Content-Type: application/json
+Authorization: Basic user5:user@123
+
+{
+  "id": 5,
+  "model_name": "Fenix 17 Solar",
+  "brand": "Garmin",
+  "category": "WEARABLE",
+  "stock_quantity": 15,
+  "price": "799.00",
+  "warranty_period": 12,
+  "release_date": "2022-01-18",
+  "power_consumption": "1W",
+  "dimensions": "47 x 47 x 14.5",
+  "weight": "0.08",
+  "specifications": {
+    "Lens": "Power Glass",
+    "Water_Rating": "10 ATM",
+    "GPS": "Multi-band"
+  }
+}
+
+
+# api call for delete product
+###
+DELETE http://127.0.0.1:8000/electronicproduct/3/delete/
+Authorization: Basic admin:user@123
